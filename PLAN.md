@@ -8,44 +8,47 @@ This document is the full plan. No implementation has been done yet.
 
 ## 1. Source material inventory
 
+> **⚠️ Verified against the actual files (see §9 for the full verification log).** The delivered video differs from the production runbook's spec in three ways that change the plan: it is **1280×720** (not 1920×1080), **1:53** (not 3:38), and its burned-in subtitles are **Chinese *and* pinyin** (not "Simplified Chinese only"). All timings below are measured from the real file, not the runbook.
+
 | Asset | Details | Use on the site |
 |---|---|---|
-| `you_you_paced_motion_master_centered_under30mb.mp4` | 1920×1080, 24 fps, ~3:38, Mandarin audio, burned-in Simplified Chinese subtitles, ~24.5 MB | The Watch section video player |
+| `you_you_paced_motion_master_centered_under30mb.mp4` | **1280×720, 24 fps, 113.43 s (1:53)**, H.264 / AAC 48 kHz stereo, 24.5 MB. Burned-in two-tier subtitles: **hanzi + pinyin** | The Watch section video player |
 | 15 keyframe JPEGs (`KF00`–`KF13`, 1280×720) | Paper-theater scene stills, one per video scene | Hero art, vocabulary gallery, scene chapter thumbnails, quiz visuals |
 | `REF00_linlin_xiaowei_character_reference.jpg` | Character sheet: Linlin (teal jacket, coral trousers) and Xiaowei (mustard overshirt, navy shirt, blue trousers) | "Meet your guides" section; avatar crops for dialogue speaker labels |
 | Production runbook | Contains the **exact 25-sentence Mandarin script** (A01–A25) with speaker assignments, and the **editorial timing map** (scene → timestamp) | Ground truth for the dialogue reader, transcript sync, vocabulary, and quiz content |
+| **Audio package (3 zips)** | All **25 per-sentence dialogue WAVs** (`A01_F`–`A25_F`, conformed 48 kHz mono, one complete sentence each, SHA-256 manifests), **7 paper-craft SFX** (card lift, quiz sparkle, cardboard thump, ice clink, flame pop, suitcase drag, dog paper slide), music beds and full-mix/narration/SFX stems | Click-to-hear on every dialogue line, flashcard, and quiz question; SFX as themed UI feedback sounds. Music/stems are not used on the site (the video carries the mix) |
 
-The runbook's assembly map gives per-scene start/end times (e.g. Watermelon/Lemon = 00:20–00:39). These timestamps power video chapter navigation and transcript-to-video jumping without needing any subtitle parsing.
+The runbook's assembly map is **not** usable for timing — it describes the abandoned 3:38 cut. The real per-sentence and per-chapter timings were measured directly from the delivered video and are tabulated in **§9.1 and §9.2**; those power chapter navigation and transcript sync.
 
 ### The 25-sentence script (site's canonical dialogue)
 
-| # | Speaker | 中文 | Scene / time |
-|---|---|---|---|
-| 1 | Linlin | 今天，我们一起学"又……又……"。 | Intro 00:07 |
-| 2 | Xiaowei | 看图，你会很快明白。 | Intro |
-| 3 | Linlin | 你看，这块西瓜又大又甜。 | Watermelon/Lemon 00:20 |
-| 4 | Xiaowei | 我的柠檬又小又酸。 | " |
-| 5 | Linlin | 这杯茶又热又香。 | Tea/Juice 00:39 |
-| 6 | Xiaowei | 这杯果汁又凉又甜。 | " |
-| 7 | Linlin | 这只小猫又安静又可爱。 | Cat/Dog 00:58 |
-| 8 | Xiaowei | 这只小狗又快又有精神。 | " |
-| 9 | Linlin | 这个红书包又轻又方便。 | Backpack/Suitcase 01:18 |
-| 10 | Xiaowei | 这个大箱子又重又不方便。 | " |
-| 11 | Xiaowei | 这个汤又热又辣。 | Soup/Ice cream 01:39 |
-| 12 | Linlin | 这个冰淇淋又凉又甜。 | " |
-| 13 | Linlin | 这条街又长又热闹。 | Street/Park 01:59 |
-| 14 | Xiaowei | 这个公园又大又安静。 | " |
-| 15 | Xiaowei | 她又会唱歌又会跳舞。 | Skills 02:20 |
-| 16 | Linlin | 他又会做饭又会画画。 | " |
-| 17 | Linlin | 星期天，我又运动又看书。 | Daily activities 02:41 |
-| 18 | Xiaowei | 我又做饭又打扫房间。 | " |
-| 19 | Linlin | 哪个东西又大又甜？ | Quiz 1 03:01 |
-| 20 | Xiaowei | 西瓜又大又甜。 | " |
-| 21 | Xiaowei | 什么地方又大又安静？ | Quiz 2 03:10 |
-| 22 | Linlin | 公园又大又安静。 | " |
-| 23 | Linlin | 谁又会唱歌又会跳舞？ | Quiz 3 03:19 |
-| 24 | Xiaowei | 她又会唱歌又会跳舞。 | " |
-| 25 | Linlin | 你也来试一试，用"又……又……"说一句话吧！ | Closing 03:29 |
+| # | Speaker | 中文 | Scene | Starts at |
+|---|---|---|---|---|
+| 1 | Linlin | 今天，我们一起学"又……又……"。 | Introduction | 0:05.95 |
+| 2 | Xiaowei | 看图，你会很快明白。 | Introduction | 0:09.91 |
+| 3 | Linlin | 你看，这块西瓜又大又甜。 | Watermelon & Lemon | 0:14.35 |
+| 4 | Xiaowei | 我的柠檬又小又酸。 | Watermelon & Lemon | 0:18.14 |
+| 5 | Linlin | 这杯茶又热又香。 | Hot Tea & Cold Juice | 0:22.49 |
+| 6 | Xiaowei | 这杯果汁又凉又甜。 | Hot Tea & Cold Juice | 0:25.73 |
+| 7 | Linlin | 这只小猫又安静又可爱。 | Quiet Cat & Lively Dog | 0:30.11 |
+| 8 | Xiaowei | 这只小狗又快又有精神。 | Quiet Cat & Lively Dog | 0:33.82 |
+| 9 | Linlin | 这个红书包又轻又方便。 | Light Backpack & Heavy Suitcase | 0:38.51 |
+| 10 | Xiaowei | 这个大箱子又重又不方便。 | Light Backpack & Heavy Suitcase | 0:42.13 |
+| 11 | Xiaowei | 这个汤又热又辣。 | Spicy Soup & Sweet Ice Cream | 0:46.75 |
+| 12 | Linlin | 这个冰淇淋又凉又甜。 | Spicy Soup & Sweet Ice Cream | 0:49.74 |
+| 13 | Linlin | 这条街又长又热闹。 | Busy Street & Quiet Park | 0:54.12 |
+| 14 | Xiaowei | 这个公园又大又安静。 | Busy Street & Quiet Park | 0:58.40 |
+| 15 | Xiaowei | 她又会唱歌又会跳舞。 | Sing, Dance, Cook, Draw | 1:02.68 |
+| 16 | Linlin | 他又会做饭又会画画。 | Sing, Dance, Cook, Draw | 1:06.06 |
+| 17 | Linlin | 星期天，我又运动又看书。 | Daily Activities | 1:10.43 |
+| 18 | Xiaowei | 我又做饭又打扫房间。 | Daily Activities | 1:14.15 |
+| 19 | Linlin | 哪个东西又大又甜？ | Quiz 1 — Which is big & sweet? | 1:18.53 |
+| 20 | Xiaowei | 西瓜又大又甜。 | Quiz 1 — Which is big & sweet? | 1:23.30 |
+| 21 | Xiaowei | 什么地方又大又安静？ | Quiz 2 — Which place? | 1:27.34 |
+| 22 | Linlin | 公园又大又安静。 | Quiz 2 — Which place? | 1:31.95 |
+| 23 | Linlin | 谁又会唱歌又会跳舞？ | Quiz 3 — Who can sing & dance? | 1:36.16 |
+| 24 | Xiaowei | 她又会唱歌又会跳舞。 | Quiz 3 — Who can sing & dance? | 1:41.08 |
+| 25 | Linlin | 你也来试一试，用"又……又……"说一句话吧！ | Your Turn! | 1:45.45 |
 
 During implementation, each sentence gets pinyin with tone marks and a natural English translation, stored in one data file (see §5).
 
@@ -57,7 +60,7 @@ An English speaker with basic Chinese should be able to scroll top-to-bottom and
 
 1. **Recognize** 又……又…… and understand it means "both A and B (at the same time, about the same thing)".
 2. **Understand the rules**: it joins two adjectives (又大又甜) or two verb phrases (又会唱歌又会跳舞); both qualities describe one subject and are usually of the same "polarity"; no 很/是 before the adjectives; how it differs from 也 and 和.
-3. **Comprehend** all 25 sentences of the video with and without support (pinyin/English toggles).
+3. **Comprehend** all 25 sentences of the video with and without support (pinyin/English toggles), and **listen to any sentence in isolation** at will.
 4. **Recall** the ~30 vocabulary items via flashcards.
 5. **Prove it** via a graded multiple-choice quiz with per-question feedback and a final score.
 6. **Produce** their own 又……又…… sentence via a guided sentence-builder.
@@ -102,6 +105,17 @@ Every UI element mimics the video's physical materials:
 - **Motion**: stepped, stop-motion-feel animations — `steps()` timing functions, tiny rotations (±2°), pop-and-settle keyframes. Never smooth swooshes, gradients-morphs, or glossy effects. All animation respects `prefers-reduced-motion`.
 - **Correct/incorrect feedback**: paper sparkle pops (like the video's reward sparkles) for correct; a gentle zigzag paper accent (like Xiaowei's sour-lemon zigzag) for incorrect.
 
+### The subtitle-card pattern — borrowed straight from the video
+
+A full-resolution frame grab (video @ 16.0 s) shows the exact treatment the film uses for every sentence, and the site should reuse it verbatim as its core "sentence display" component — it is the strongest visual link between video and page:
+
+- **Two stacked rounded cards**, cream/ivory (≈`#F7F1E4`) with a soft warm drop shadow and generous corner radius.
+- **Top card**: the hanzi, large and bold, in near-black ink.
+- **Bottom card**: the pinyin with tone marks, smaller, in warm gray, in a rounded sans — spaced syllable-by-syllable, lowercase (`nǐ kàn, zhè kuài xī guā yòu dà yòu tián.`). This is the exact pinyin house style to author all 25 sentences in.
+- **The 又 emphasis is a filled coral/salmon circular badge behind the character** — not a color change or a scale pulse. *(Plan correction: my earlier note said "又 emphasized in navy"; the film actually uses this coral disc. The site matches the film.)*
+
+The site's dialogue lines, transcript rows, flashcard faces, quiz stems, and video subtitle overlay all use this one component, with the English line added as an optional third tier in the site's own softer style. One component, used everywhere, means the page and the film feel like a single production.
+
 ### Character presence
 
 Linlin and Xiaowei (cropped from REF00) appear as recurring guides: avatar chips next to dialogue lines, "Linlin says…" tip cards in the grammar section, and both waving in the closing section (echoing KF13).
@@ -145,10 +159,18 @@ All example sentences here obey the global toggles.
 - The MP4 in a cardboard "theater" frame (mirroring the video's own proscenium), custom controls skinned as paper:
   - Play/pause, scrub bar (paper strip with a token playhead), volume/mute, fullscreen.
   - **Speed control**: 0.5× · 0.75× · 1× (paper tab group) via `video.playbackRate` — explicitly requested; slow speeds are genuinely useful for tone listening.
-  - **Chapter strip**: 14 thumbnail chips (the KF images) with scene names and times from the editorial map; clicking seeks the video. Current chapter highlights as playback progresses (`timeupdate` against the timestamp table).
-- **Synced transcript** (collapsible below the player): the 25 sentences; the currently-spoken sentence highlights during playback (sentence start times derived from the scene map, tuned by ear during implementation); clicking any sentence seeks the video to it. Obeys both toggles.
+  - **Chapter strip**: 14 thumbnail chips (the KF images) with scene names and times from the **verified chapter table in §9.2**; clicking seeks the video. Current chapter highlights as playback progresses (`timeupdate` against the timestamp table).
+- **Synced transcript** (collapsible; beside the player on desktop, below on mobile): the 25 sentences; the currently-spoken sentence highlights during playback using the **frame-accurate start/end times measured in §9.1**; clicking any sentence seeks the video to it. Obeys both toggles.
 - Watching guidance: "First watch at 1× with no help. Then toggle pinyin on and rewatch at 0.75×."
-- Note: the video has burned-in hanzi subtitles (by design — Simplified Chinese only), so the on-page transcript is where pinyin/English support lives.
+
+#### Solving the burned-in-subtitle conflict (important)
+
+The video has **hanzi + pinyin permanently burned in**. That fights the site's pinyin toggle: a learner who switches pinyin off to test themselves would still see it in the video. The fix turns the limitation into a feature:
+
+- **Paper subtitle mask**: a cream torn-edge paper strip (styled exactly like the video's own subtitle cards, so it reads as part of the set) is absolutely positioned over the video's lower subtitle band (~bottom 22%) whenever the learner's settings call for it.
+- **The site renders its own subtitle stack** on that strip, driven by the §9.1 timings and obeying the toggles: hanzi always; pinyin only if the pinyin toggle is on; **English only if the English toggle is on** — which the video itself never offers. The site therefore delivers *English-subtitled* viewing, a genuine upgrade over the source video.
+- A small **"subtitles" control** in the player bar offers three modes: `Video's own` (mask off, show the burned-in pair), `Site subtitles` (mask on, toggle-driven — the default when either toggle differs from the video's fixed hanzi+pinyin), and `Off` (mask on, nothing rendered — maximum-challenge listening).
+- The mask is a plain positioned element, so it costs nothing in performance and degrades harmlessly if a browser blocks it.
 
 ### 5. Vocabulary — the illustrated gallery
 - One paper card per scene pair, using the KF images (KF02–KF09) as illustrations: image on top, the scene's two sentences beneath, and vocab chips for that scene.
@@ -163,22 +185,26 @@ All example sentences here obey the global toggles.
 ### 6. Read — the full dialogue
 - All 25 sentences as a chat-style script: Linlin's lines left with her avatar (teal accent), Xiaowei's right (mustard accent), grouped by scene with small scene-divider labels + timestamps.
 - Per the toggles: hanzi always; pinyin line and English line show/hide with a smooth height transition.
-- Both 又 in every sentence subtly emphasized (navy + slightly bolder), reinforcing the pattern visually across all 25 examples.
-- Each line has a small "▶ watch" token that jumps the video (scrolls to §4 and seeks).
+- Both 又 in every sentence wear the film's **coral circular badge** (see the subtitle-card pattern in §3), reinforcing the pattern visually across all 25 examples and tying the page to the video.
+- **Every line has a "🔊 listen" paper token** that plays that sentence's own TTS audio in place (the currently-playing line gets a gentle paper-pulse highlight). This is the primary study affordance of the section: hear one sentence, in isolation, as many times as you want, without scrubbing the video.
+- A secondary "▶ watch in video" token per line jumps the video (scrolls to §4 and seeks) for seeing the sentence acted out.
+- A per-scene "play both" control plays the scene's sentence pair back-to-back (A then B), reinforcing each contrast as a mini-dialogue.
 - A "reading mode" tri-state per-section override is **not** planned — global toggles only, to keep the mental model simple.
 
 ### 7. Practice — flashcards
 - A card deck on the paper stage. Modes (paper tab selector):
   1. **Vocabulary** (~34 cards): front hanzi → back pinyin + English + example from the dialogue.
-  2. **Pattern sentences** (18 cards, sentences 3–18 + quiz answers): front English → back the Chinese 又……又…… sentence (production practice), with a "flip direction" option (中→EN or EN→中).
-- Interactions: tap/click or spacebar to flip (stepped 3D paper-flip animation), swipe or ←/→ arrows to navigate, shuffle button.
+  2. **Pattern sentences** (18 cards, sentences 3–18 + quiz answers): front English → back the Chinese 又……又…… sentence (production practice), with a "flip direction" option (中→EN or EN→中). **Every sentence card back has a 🔊 button playing its real TTS audio**; a "listening mode" variant puts audio on the *front* (hear it → recall the meaning → flip to check), which the sentence audio makes possible.
+  3. **Vocabulary cards** get a 🔊 too, playing the dialogue sentence that contains the word (labeled "hear it in context") — there is no isolated word audio, and the in-context sentence is pedagogically better anyway.
+- Interactions: tap/click or spacebar to flip (stepped 3D paper-flip animation), swipe or ←/→ arrows to navigate, shuffle button; `P` replays audio.
 - **Self-grading**: after flipping, "Again" (coral) / "Got it" (melon-green) buttons; "Again" cards recycle to the end of the deck until cleared; a paper progress tally (12/34 ✓) shows mastery. Deck state persists in `localStorage` so a returning learner keeps progress.
 - Card fronts respect the pinyin toggle (a learner can choose hanzi-only fronts for a harder drill).
 
 ### 8. Test — the graded quiz
 A ~16-question multiple-choice quiz in four rounds, mixing formats so it tests understanding, not pattern-matching:
 
-1. **Round 1 — Picture questions (3)**: recreate the video's own quizzes using KF10/KF11/KF12 as the visuals. "哪个东西又大又甜？" with the four items as tappable paper cards; correct card "pushes forward" at 115% with paper sparkles, exactly like the video.
+1. **Round 1 — Picture questions (3)**: recreate the video's own quizzes using KF10/KF11/KF12 as the visuals. "哪个东西又大又甜？" with the four items as tappable paper cards; correct card "pushes forward" at 115% with paper sparkles, exactly like the video. The question **auto-offers its real audio** (A19/A21/A23 are exactly these questions) via a 🔊 button, and answering correctly plays the answer sentence (A20/A22/A24) — the site quiz literally speaks with the video's voices.
+0. *(bonus round option)* **Round 0 — Listening (3)**: play a sentence's audio with no text; learner picks the matching picture/meaning from four options. Pure listening comprehension, only possible thanks to the per-sentence files. Included if question-bank authoring time allows; otherwise first fast-follow.
 2. **Round 2 — Meaning (4)**: a Chinese sentence → choose the correct English meaning (distractors test the "one subject, both qualities" concept, e.g. wrong option: "The watermelon is big and the lemon is sweet").
 3. **Round 3 — Fill the blank / complete the sentence (5)**: 这杯茶＿热＿香 → choose 又…又 vs 也…也 vs 和…和 vs 很…很; plus choose the correct second quality (polarity matching), and one word-order question (arrange paper tiles is deferred — v1 uses "which order is correct?" MCQ).
 4. **Round 4 — Spot the error (4)**: four sentences, pick the incorrect one (又很大又很甜-type errors), with an explanation on answer.
@@ -259,6 +285,8 @@ Phase mapping: favicon set + meta tags land in **phase 1** (they're `<head>` sca
 │   └── lesson.js            # THE single content source (see below)
 ├── assets/
 │   ├── video/you_you_lesson.mp4
+│   ├── audio/sentences/a01.m4a … a25.m4a   # transcoded per-sentence dialogue audio
+│   ├── audio/sfx/…          # transcoded UI sounds (card_lift, quiz_sparkle, thump…)
 │   ├── images/kf/…          # 16 JPEGs (web-optimized copies, ~1280w + ~480w thumbs)
 │   ├── images/characters/…  # REF00 crops (linlin.png, xiaowei.png, avatars)
 │   ├── share/og-card.jpg    # 1200×630 social share card (see §5a)
@@ -292,11 +320,20 @@ Pinyin and English for all 25 sentences and all vocab are authored once, careful
 - Every translatable unit renders all three layers in the DOM (`.zh`, `.py`, `.en`); CSS shows/hides `.py`/`.en` based on the root classes with an animated max-height/opacity transition. No re-rendering, instant global effect, works for content added later (quiz feedback, builder output).
 - Toggle switches in the header are accessible `<button role="switch" aria-checked>` elements; state persisted and restored before first paint (inline script in `<head>`) to avoid flash.
 
+### Sentence audio & UI sound architecture
+
+- **Transcode pipeline (build-time, phase 1)**: the 25 conformed 48 kHz/24-bit mono WAVs (~400 KB each) are transcoded once with ffmpeg to AAC `.m4a` mono ~64 kbps (~20–35 KB per sentence, universal browser support; an Opus fallback is unnecessary since AAC covers everything). Loudness already conformed upstream — no reprocessing beyond transcode. Total sentence-audio payload: well under 1 MB for all 25.
+- **Playback manager (`js/audio.js`)**: one shared `Audio` element pool; starting any sentence stops the previous one and pauses the video if playing (never two voices at once). Exposes `playSentence(id)` used by the dialogue reader, flashcards, quiz, and vocab chips. Files lazy-load on first play (`preload="none"`), with the current scene's pair opportunistically prefetched.
+- Each sentence's data entry gains an `audio` field mapping to its file; speaker (F=Linlin, M=Xiaowei) already encoded in the data.
+- **Themed UI sounds** from the production SFX pack: `card_lift` on flashcard flip, `quiz_sparkle` on correct answer, `cardboard_thump` on incorrect, transcoded the same way and played at low volume (~0.35). A **sound-effects toggle** (🔔 in the footer + quiz header, persisted in `localStorage`) turns UI sounds off independently — sentence audio is always available since it's the learning content. UI sounds default **on** but never autoplay before a user gesture (browser policy makes this automatic anyway).
+- Music beds and stems from the audio package are deliberately **not** shipped — background music on a study page harms listening practice, and the video already carries the full mix.
+
 ### Video delivery
 
 - The 24.5 MB MP4 is committed to the repo (well under GitHub's 100 MB limit) and served with `preload="metadata"` + `poster` (KF00) so mobile users don't auto-download 25 MB.
 - Native `<video>` element wrapped by custom controls; `playsinline` for iOS; fullscreen via the Fullscreen API with an iOS fallback (native controls in fullscreen).
-- Chapters/transcript sync driven by a plain timestamp table — no `.vtt` needed for v1 (subtitles are burned in), but a `<track>` with an English VTT is a listed stretch goal.
+- Its native size is 1280×720, so it is displayed in a 16:9 box capped at 1280 px wide — never upscaled past native on large desktops.
+- Chapters/transcript sync driven by the measured timestamp table in §9 — no guesswork and no `.vtt` parsing needed. An exported English `.vtt` (generated from the same table) is a cheap stretch goal for users who prefer native captions in fullscreen, where the site's paper-mask overlay can't reach.
 
 ### Responsive strategy (mobile-first)
 
@@ -309,14 +346,17 @@ Pinyin and English for all 25 sentences and all vocab are authored once, careful
 
 - Semantic landmarks + `aria-label`ed sections; skip-to-content link.
 - `lang="zh-Hans"` on all hanzi spans, `lang="zh-Latn-pinyin"` on pinyin, page default `en` — correct screen-reader pronunciation and font selection.
-- Full keyboard support: toggles, player (space/arrows), flashcards (space flip, arrows navigate, 1/2 grade), quiz (arrow + enter selection).
+- Full keyboard support: toggles, player (space/arrows), flashcards (space flip, arrows navigate, 1/2 grade, `P` replay audio), quiz (arrow + enter selection), listen buttons reachable in tab order with `aria-label="Listen: <sentence>"`.
+- Audio playback state announced via a polite live region ("playing sentence 3 of 25"); listen buttons are real `<button>`s, never icon-only without a label.
+- Sentence audio is a supplement, never the sole carrier of meaning — every audible sentence is also present as text, so a deaf or hard-of-hearing learner loses nothing.
 - Color-contrast check on all ink/paper pairs (navy on cream passes AA; verify teal/mustard usage is decorative or large-text only).
 - `prefers-reduced-motion`: all pop/settle/flip animations reduce to fades.
 - Quiz feedback conveyed by icon + text, never color alone.
 
 ### Performance budget
 
-- Initial load (excluding video): < 600 KB — KF images re-encoded to ~150–220 KB each at 1280w, lazy-loaded (`loading="lazy"`) below the fold; thumbnails ~30 KB.
+- Initial load (excluding video and audio): < 600 KB — KF images re-encoded to ~150–220 KB each at 1280w, lazy-loaded (`loading="lazy"`) below the fold; thumbnails ~30 KB.
+- Sentence audio adds **zero** to initial load (`preload="none"`, fetched on first play, ~25 KB each); the whole 25-sentence set is under 1 MB even if a learner plays every line. UI SFX (~5 KB each) preload on first user gesture.
 - No JS libraries; total JS well under 50 KB unminified.
 - `content-visibility: auto` on below-fold sections.
 
@@ -326,18 +366,23 @@ Pinyin and English for all 25 sentences and all vocab are authored once, careful
 
 | Phase | Scope | Definition of done |
 |---|---|---|
-| **1. Foundation** | Repo scaffold, asset pipeline (optimize/copy images, video, REF00 crops), theme.css tokens, cardboard/paper base styles, header + toggle machinery, data file with all 25 sentences fully transcribed with pinyin + English | Toggles work globally and persist; palette/type verified against keyframes side-by-side |
-| **2. Teach & Watch** | Hero, guides, grammar section (all rule/contrast/mistake content authored), video theater with speed controls, chapters, synced transcript | Video seeks from chapters and transcript; speeds work on iOS Safari + Android Chrome |
-| **3. Acquire & Read** | Vocab gallery with all chips + notes, full dialogue reader with 又-highlighting and watch-jumps | Every vocab item and sentence renders correctly in all 4 toggle combinations |
-| **4. Drill & Test** | Flashcards (both modes, self-grading, persistence), quiz (16 questions authored, 4 rounds, grading, review, retake) | Full quiz pass/fail flows tested; refresh restores flashcard + score state |
+| **1. Foundation** | Repo scaffold, asset pipeline (optimize/copy images, video, REF00 crops, **ffmpeg transcode of 25 sentence WAVs + 7 SFX to m4a**), theme.css tokens, cardboard/paper base styles, header + toggle machinery, favicon/meta scaffolding, data file with all 25 sentences fully transcribed with pinyin + English + audio paths | Toggles work globally and persist; palette/type verified against keyframes side-by-side; all 25 audio files play from a bare test page |
+| **2. Teach & Watch** | Hero, guides, grammar section (all rule/contrast/mistake content authored), video theater with speed controls, chapters, synced transcript, **`js/audio.js` playback manager** (single-voice arbitration between video and sentence audio) | Video seeks from chapters and transcript; speeds work on iOS Safari + Android Chrome; starting a sentence pauses the video and vice versa |
+| **3. Acquire & Read** | Vocab gallery with all chips + notes, full dialogue reader with 又-highlighting, **per-line listen buttons, per-scene "play both"**, and watch-jumps | Every vocab item and sentence renders correctly in all 4 toggle combinations; every one of the 25 lines plays its correct audio |
+| **4. Drill & Test** | Flashcards (both modes + **listening mode**, self-grading, persistence, card-flip SFX), quiz (16 questions authored, 4 rounds + **optional listening round**, **audio on the three picture questions**, grading, review, retake, sparkle/thump feedback SFX) | Full quiz pass/fail flows tested; refresh restores flashcard + score state; sound-effects toggle silences UI sounds but not sentence audio |
 | **5. Produce & Polish** | Sentence builder, closing section, progress ribbon, decorative SVG props, stepped animations, reduced-motion, a11y pass, cross-device QA | QA checklist below fully green |
 
 ### QA checklist (phase 5 gate)
 
 - [ ] All 25 sentences: hanzi matches runbook exactly; pinyin tone marks verified; English natural.
+- [ ] **Audio↔text mapping verified by listening to all 25**: each listen button plays the sentence it sits next to, in the right voice (F=Linlin, M=Xiaowei), complete with no clipped first/last syllable.
+- [ ] **Single-voice rule**: sentence audio pauses the video; a new sentence stops the previous; no overlap reachable by fast clicking.
+- [ ] Audio plays on iOS Safari (the strictest gesture-policy case), Android Chrome, desktop Safari/Chrome/Firefox.
+- [ ] Sound-effects toggle silences SFX only; persists across reload.
 - [ ] Both toggles: every combination (on/on, on/off, off/on, off/off) across all 6 content sections.
 - [ ] Video: plays, seeks, all 3 speeds, fullscreen, on iOS Safari, Android Chrome, desktop Chrome/Firefox/Safari.
-- [ ] Chapter timestamps land within ±1s of the spoken sentence (tune by ear).
+- [ ] Chapter and sentence timestamps verified against §9 (already measured to ±0.05 s; re-confirm after any re-encode of the video).
+- [ ] Subtitle mask aligns with the video's burned-in band at every viewport width and in fullscreen; all three subtitle modes behave.
 - [ ] Quiz: correct answers keyed right for all 16; explanations shown; score math; retake reshuffles.
 - [ ] Flashcards: deck completes; "Again" recycling; persistence across reload.
 - [ ] Layout at 320px, 375px, 768px, 1024px, 1440px; no horizontal page scroll anywhere.
@@ -348,7 +393,9 @@ Pinyin and English for all 25 sentences and all vocab are authored once, careful
 
 ## 7. Explicit non-goals (v1)
 
-- No backend, accounts, or server-side progress; no audio TTS playback per sentence (the video is the audio source — per-sentence audio stems are a v2 idea if the `A01–A25.wav` files become available, which would make dialogue lines and flashcards individually playable).
+- No backend, accounts, or server-side progress.
+- No background music on the page (the music beds and mixed stems in the audio package stay unused; the video carries the score).
+- No isolated single-word audio — vocabulary is heard in its full sentence context, since only sentence-level TTS exists.
 - No spaced-repetition scheduling beyond the in-session "Again" recycling.
 - No handwriting/stroke-order practice, no speech recognition.
 - Single lesson only — but the data-file architecture deliberately makes a second grammar pattern a copy-and-fill exercise.
@@ -356,5 +403,88 @@ Pinyin and English for all 25 sentences and all vocab are authored once, careful
 ## 8. Open questions (defaults chosen; flag if you disagree)
 
 1. **Traditional characters**: v1 is Simplified-only (matches the video). A third toggle for Traditional is easy to add to the data model later.
-2. **Per-sentence audio**: if you can supply the 25 conformed TTS WAV/MP3 files from the production package, I'll add click-to-hear on every dialogue line and flashcard — a big win. Planned as a fast-follow, not v1.
+2. ~~**Per-sentence audio**~~ — **resolved**: the audio package supplies all 25 conformed sentence files plus 7 paper-craft SFX, so click-to-hear on every dialogue line, flashcard, and quiz question is now **core v1 scope** (§5 audio architecture). This is the single biggest upgrade to the plan: the site now teaches through the ear as well as the eye, and a listening-comprehension quiz round becomes possible.
 3. **Deployment target**: plan assumes static hosting (GitHub Pages works as-is). Tell me if you want a specific host and I'll add config in phase 1.
+4. **Repo size**: video (24.5 MB) + transcoded audio (~1 MB) + optimized images (~3 MB) ≈ 29 MB committed — fine for git and GitHub Pages. The source 48 kHz WAVs and the 60 MB music bed are **not** committed; only web-transcoded derivatives ship.
+
+---
+
+## 9. Verification log — measured from the actual files
+
+Everything in this section was measured in this session, not taken from the runbook. Tooling used: `ffmpeg`/`ffprobe` 6.1.1 (installed via apt) and `numpy` 2.4.6 (via pip) for audio cross-correlation.
+
+### 9.0 What the audio package actually contains
+
+- **25/25 dialogue sentences present** (`A01_F`–`A25_F`), each mono 48 kHz 24-bit WAV, 2.20–3.88 s, **68.6 s of speech total**. Speaker encoded in the filename (`_F` = Linlin, `_M` = Xiaowei) and consistent with the runbook's voice assignments.
+- **7 SFX**: `card_lift` (0.32 s), `cardboard_thump` (0.25 s), `dog_paper_slide` (0.50 s), `flame_pop` (0.22 s), `ice_clink` (0.35 s), `quiz_sparkle` (0.55 s), `suitcase_drag` (0.70 s).
+- Also present but **deliberately unused**: a 60 MB music bed, a selected happy-jazz score, narration/SFX/full-mix stems, and `exact_video_audio_track.m4a`.
+- **Transcode proven**: `ffmpeg -c:a aac -b:a 64k -ac 1` gives **25 KB** (A01) to **31 KB** (A25) per sentence and 5 KB per SFX — so **all 25 sentences ≈ 650 KB**, comfortably inside the plan's budget.
+
+### 9.1 Sentence timings inside the video (frame-accurate)
+
+Method: extracted the video's audio at 16 kHz mono, computed a 10 ms-hop RMS energy envelope for the video and for each sentence file, then found each sentence's position by normalized FFT cross-correlation. Results are **monotonically increasing** with **no gaps or overlaps**, and every match scored well above noise (0.80–1.56), which independently confirms all 25 sentences appear in the film, once each, in script order.
+
+| # | File | Speaker | Start | End | 中文 |
+|---|---|---|---|---|---|
+| 1 | `A01_F` | Linlin | 5.95 s | 9.11 s | 今天，我们一起学“又……又……”。 |
+| 2 | `A02_M` | Xiaowei | 9.91 s | 12.66 s | 看图，你会很快明白。 |
+| 3 | `A03_F` | Linlin | 14.35 s | 17.34 s | 你看，这块西瓜又大又甜。 |
+| 4 | `A04_M` | Xiaowei | 18.14 s | 20.79 s | 我的柠檬又小又酸。 |
+| 5 | `A05_F` | Linlin | 22.49 s | 24.93 s | 这杯茶又热又香。 |
+| 6 | `A06_M` | Xiaowei | 25.73 s | 28.41 s | 这杯果汁又凉又甜。 |
+| 7 | `A07_F` | Linlin | 30.11 s | 33.03 s | 这只小猫又安静又可爱。 |
+| 8 | `A08_M` | Xiaowei | 33.82 s | 36.81 s | 这只小狗又快又有精神。 |
+| 9 | `A09_F` | Linlin | 38.51 s | 41.33 s | 这个红书包又轻又方便。 |
+| 10 | `A10_M` | Xiaowei | 42.13 s | 45.05 s | 这个大箱子又重又不方便。 |
+| 11 | `A11_M` | Xiaowei | 46.75 s | 48.95 s | 这个汤又热又辣。 |
+| 12 | `A12_F` | Linlin | 49.74 s | 52.42 s | 这个冰淇淋又凉又甜。 |
+| 13 | `A13_F` | Linlin | 54.12 s | 56.70 s | 这条街又长又热闹。 |
+| 14 | `A14_M` | Xiaowei | 58.40 s | 60.98 s | 这个公园又大又安静。 |
+| 15 | `A15_M` | Xiaowei | 62.68 s | 65.26 s | 她又会唱歌又会跳舞。 |
+| 16 | `A16_F` | Linlin | 66.06 s | 68.74 s | 他又会做饭又会画画。 |
+| 17 | `A17_F` | Linlin | 70.43 s | 73.35 s | 星期天，我又运动又看书。 |
+| 18 | `A18_M` | Xiaowei | 74.15 s | 76.83 s | 我又做饭又打扫房间。 |
+| 19 | `A19_F` | Linlin | 78.53 s | 81.21 s | 哪个东西又大又甜？ |
+| 20 | `A20_M` | Xiaowei | 83.30 s | 85.64 s | 西瓜又大又甜。 |
+| 21 | `A21_M` | Xiaowei | 87.34 s | 89.85 s | 什么地方又大又安静？ |
+| 22 | `A22_F` | Linlin | 91.95 s | 94.46 s | 公园又大又安静。 |
+| 23 | `A23_F` | Linlin | 96.16 s | 98.98 s | 谁又会唱歌又会跳舞？ |
+| 24 | `A24_M` | Xiaowei | 101.08 s | 103.76 s | 她又会唱歌又会跳舞。 |
+| 25 | `A25_F` | Linlin | 105.45 s | 109.33 s | 你也来试一试，用“又……又……”说一句话吧！ |
+
+**Quiz thinking-pauses are preserved in the cut**, exactly as the runbook required: 2.09 s between question A19 and answer A20, 2.10 s between A21→A22, and 2.10 s between A23→A24. The site's quiz reuses these same pauses when it plays a question aloud.
+
+Last speech ends at **109.33 s**, leaving a 4.1 s closing hold before the video ends at 113.43 s — enough for the closing challenge to land.
+
+### 9.2 Chapter map (derived, then visually confirmed)
+
+Chapter boundaries sit at the **midpoint of the silent gap** between scenes, so seeking to a chapter lands on the scene's visual transition rather than clipping the first syllable. Verified by extracting a frame from each chapter's midpoint into a contact sheet: **all 14 land on the correct scene, in order.**
+
+| Chapter | Start | End | Length | Scene | Image |
+|---|---|---|---|---|---|
+| `title` | 0:00.00 | 4.45 s | 4.45 s | Title 又……又…… | `KF00` |
+| `intro` | 0:04.45 | 13.50 s | 9.05 s | Introduction | `KF01` |
+| `melon` | 0:13.50 | 21.64 s | 8.14 s | Watermelon & Lemon | `KF02` |
+| `drinks` | 0:21.64 | 29.26 s | 7.62 s | Hot Tea & Cold Juice | `KF03` |
+| `pets` | 0:29.26 | 37.66 s | 8.40 s | Quiet Cat & Lively Dog | `KF04` |
+| `bags` | 0:37.66 | 45.90 s | 8.24 s | Light Backpack & Heavy Suitcase | `KF05` |
+| `food` | 0:45.90 | 53.27 s | 7.37 s | Spicy Soup & Sweet Ice Cream | `KF06` |
+| `places` | 0:53.27 | 61.83 s | 8.56 s | Busy Street & Quiet Park | `KF07a` |
+| `skills` | 1:01.83 | 69.59 s | 7.76 s | Sing, Dance, Cook, Draw | `KF08` |
+| `daily` | 1:09.59 | 77.68 s | 8.09 s | Daily Activities | `KF09` |
+| `quiz1` | 1:17.68 | 86.49 s | 8.81 s | Quiz 1 — Which is big & sweet? | `KF10` |
+| `quiz2` | 1:26.49 | 95.31 s | 8.82 s | Quiz 2 — Which place? | `KF11` |
+| `quiz3` | 1:35.31 | 104.61 s | 9.30 s | Quiz 3 — Who can sing & dance? | `KF12` |
+| `closing` | 1:44.61 | 113.43 s | 8.82 s | Your Turn! | `KF13` |
+
+These numbers ship as `data/timings.js` (already generated as JSON in this session), so phase 2 needs no timing work — it just consumes the table.
+
+### 9.3 Corrections this verification forced on the plan
+
+| Runbook / earlier plan said | Reality | Consequence |
+|---|---|---|
+| Video is 1920×1080 | **1280×720** | Cap the player at native width; never upscale |
+| Runtime 3:38 (218 s) | **1:53 (113.43 s)** | Every runbook timestamp was ~2× too long; all chapter/transcript timings now come from §9.1–9.2 instead |
+| "Simplified Chinese only, no pinyin" burned in | Burned-in **hanzi *and* pinyin** | Needed the paper subtitle mask + site-rendered subtitles (§4) so the pinyin toggle stays honest — and it lets the site add English subtitles the film never had |
+| 又 emphasized by a 105% scale pulse | A **filled coral circular badge** behind 又 | The site copies the badge, not the pulse (§3) |
+| Per-sentence audio was a v2 "if available" | **All 25 delivered** | Click-to-hear is core v1 scope (§5) |

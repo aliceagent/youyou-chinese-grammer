@@ -1,0 +1,312 @@
+{
+  "video": {
+    "duration": 113.43,
+    "width": 1280,
+    "height": 720,
+    "fps": 24
+  },
+  "sentences": [
+    {
+      "id": "A01_F",
+      "start": 5.95,
+      "end": 9.11,
+      "dur": 3.16
+    },
+    {
+      "id": "A02_M",
+      "start": 9.91,
+      "end": 12.66,
+      "dur": 2.75
+    },
+    {
+      "id": "A03_F",
+      "start": 14.35,
+      "end": 17.34,
+      "dur": 2.99
+    },
+    {
+      "id": "A04_M",
+      "start": 18.14,
+      "end": 20.79,
+      "dur": 2.65
+    },
+    {
+      "id": "A05_F",
+      "start": 22.49,
+      "end": 24.93,
+      "dur": 2.44
+    },
+    {
+      "id": "A06_M",
+      "start": 25.73,
+      "end": 28.41,
+      "dur": 2.68
+    },
+    {
+      "id": "A07_F",
+      "start": 30.11,
+      "end": 33.03,
+      "dur": 2.92
+    },
+    {
+      "id": "A08_M",
+      "start": 33.82,
+      "end": 36.81,
+      "dur": 2.99
+    },
+    {
+      "id": "A09_F",
+      "start": 38.51,
+      "end": 41.33,
+      "dur": 2.82
+    },
+    {
+      "id": "A10_M",
+      "start": 42.13,
+      "end": 45.05,
+      "dur": 2.92
+    },
+    {
+      "id": "A11_M",
+      "start": 46.75,
+      "end": 48.95,
+      "dur": 2.2
+    },
+    {
+      "id": "A12_F",
+      "start": 49.74,
+      "end": 52.42,
+      "dur": 2.68
+    },
+    {
+      "id": "A13_F",
+      "start": 54.12,
+      "end": 56.7,
+      "dur": 2.58
+    },
+    {
+      "id": "A14_M",
+      "start": 58.4,
+      "end": 60.98,
+      "dur": 2.58
+    },
+    {
+      "id": "A15_M",
+      "start": 62.68,
+      "end": 65.26,
+      "dur": 2.58
+    },
+    {
+      "id": "A16_F",
+      "start": 66.06,
+      "end": 68.74,
+      "dur": 2.68
+    },
+    {
+      "id": "A17_F",
+      "start": 70.43,
+      "end": 73.35,
+      "dur": 2.92
+    },
+    {
+      "id": "A18_M",
+      "start": 74.15,
+      "end": 76.83,
+      "dur": 2.68
+    },
+    {
+      "id": "A19_F",
+      "start": 78.53,
+      "end": 81.21,
+      "dur": 2.68
+    },
+    {
+      "id": "A20_M",
+      "start": 83.3,
+      "end": 85.64,
+      "dur": 2.34
+    },
+    {
+      "id": "A21_M",
+      "start": 87.34,
+      "end": 89.85,
+      "dur": 2.51
+    },
+    {
+      "id": "A22_F",
+      "start": 91.95,
+      "end": 94.46,
+      "dur": 2.51
+    },
+    {
+      "id": "A23_F",
+      "start": 96.16,
+      "end": 98.98,
+      "dur": 2.82
+    },
+    {
+      "id": "A24_M",
+      "start": 101.08,
+      "end": 103.76,
+      "dur": 2.68
+    },
+    {
+      "id": "A25_F",
+      "start": 105.45,
+      "end": 109.33,
+      "dur": 3.88
+    }
+  ],
+  "chapters": [
+    {
+      "id": "title",
+      "name": "Title 又……又……",
+      "image": "KF00",
+      "start": 0.0,
+      "sentences": [],
+      "end": 4.45
+    },
+    {
+      "id": "intro",
+      "name": "Introduction",
+      "image": "KF01",
+      "start": 4.45,
+      "sentences": [
+        "A01_F",
+        "A02_M"
+      ],
+      "end": 13.5
+    },
+    {
+      "id": "melon",
+      "name": "Watermelon & Lemon",
+      "image": "KF02",
+      "start": 13.5,
+      "sentences": [
+        "A03_F",
+        "A04_M"
+      ],
+      "end": 21.64
+    },
+    {
+      "id": "drinks",
+      "name": "Hot Tea & Cold Juice",
+      "image": "KF03",
+      "start": 21.64,
+      "sentences": [
+        "A05_F",
+        "A06_M"
+      ],
+      "end": 29.26
+    },
+    {
+      "id": "pets",
+      "name": "Quiet Cat & Lively Dog",
+      "image": "KF04",
+      "start": 29.26,
+      "sentences": [
+        "A07_F",
+        "A08_M"
+      ],
+      "end": 37.66
+    },
+    {
+      "id": "bags",
+      "name": "Light Backpack & Heavy Suitcase",
+      "image": "KF05",
+      "start": 37.66,
+      "sentences": [
+        "A09_F",
+        "A10_M"
+      ],
+      "end": 45.9
+    },
+    {
+      "id": "food",
+      "name": "Spicy Soup & Sweet Ice Cream",
+      "image": "KF06",
+      "start": 45.9,
+      "sentences": [
+        "A11_M",
+        "A12_F"
+      ],
+      "end": 53.27
+    },
+    {
+      "id": "places",
+      "name": "Busy Street & Quiet Park",
+      "image": "KF07a",
+      "start": 53.27,
+      "sentences": [
+        "A13_F",
+        "A14_M"
+      ],
+      "end": 61.83
+    },
+    {
+      "id": "skills",
+      "name": "Sing, Dance, Cook, Draw",
+      "image": "KF08",
+      "start": 61.83,
+      "sentences": [
+        "A15_M",
+        "A16_F"
+      ],
+      "end": 69.59
+    },
+    {
+      "id": "daily",
+      "name": "Daily Activities",
+      "image": "KF09",
+      "start": 69.59,
+      "sentences": [
+        "A17_F",
+        "A18_M"
+      ],
+      "end": 77.68
+    },
+    {
+      "id": "quiz1",
+      "name": "Quiz 1 — Which is big & sweet?",
+      "image": "KF10",
+      "start": 77.68,
+      "sentences": [
+        "A19_F",
+        "A20_M"
+      ],
+      "end": 86.49
+    },
+    {
+      "id": "quiz2",
+      "name": "Quiz 2 — Which place?",
+      "image": "KF11",
+      "start": 86.49,
+      "sentences": [
+        "A21_M",
+        "A22_F"
+      ],
+      "end": 95.31
+    },
+    {
+      "id": "quiz3",
+      "name": "Quiz 3 — Who can sing & dance?",
+      "image": "KF12",
+      "start": 95.31,
+      "sentences": [
+        "A23_F",
+        "A24_M"
+      ],
+      "end": 104.61
+    },
+    {
+      "id": "closing",
+      "name": "Your Turn!",
+      "image": "KF13",
+      "start": 104.61,
+      "sentences": [
+        "A25_F"
+      ],
+      "end": 113.43
+    }
+  ]
+}
