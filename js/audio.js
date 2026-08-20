@@ -27,6 +27,8 @@ function get(id) {
 }
 
 export function stop() {
+  // synthesised speech is a voice too — it must not overlap a recording
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
   if (current) {
     current.pause();
     current.currentTime = 0;

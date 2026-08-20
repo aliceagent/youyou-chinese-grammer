@@ -4,6 +4,8 @@ import { initSections } from './sections.js';
 import { initCards } from './flashcards.js';
 import { initQuiz } from './quiz.js';
 import { initBuilder } from './builder.js';
+import { initSpeak } from './speak.js';
+import { initHoverCard } from './hovercard.js';
 import * as audio from './audio.js';
 
 /* ---------- global toggles ---------- */
@@ -107,6 +109,9 @@ function boot() {
   initQuiz();
   initBuilder();
   initFooter();
+  // last: these scan the finished DOM and watch for anything rendered later
+  initSpeak();
+  initHoverCard();
 }
 
 if (document.readyState === 'loading') {

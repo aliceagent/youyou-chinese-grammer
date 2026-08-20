@@ -16,7 +16,12 @@ function optHTML(o, n) {
   if (o.zh) body += `<span class="opt-zh">${markYou(o.zh)}</span>`;
   if (o.py) body += `<span class="opt-py">${esc(o.py)}</span>`;
   if (o.en) body += `<span class="opt-en">${esc(o.en)}</span>`;
-  return `<span class="opt-k">${key}</span><span class="sent">${body}</span>`;
+  // a speaker on Chinese options — but never before the answer, or listening
+  // questions would give themselves away
+  const hear = o.zh
+    ? `<span class="opt-hear say" data-speak="${esc(o.zh)}" role="button" tabindex="0" title="Hear it"></span>`
+    : '';
+  return `<span class="opt-k">${key}</span><span class="sent">${body}</span>${hear}`;
 }
 
 function renderQ() {
@@ -61,6 +66,14 @@ function renderQ() {
     b.type = 'button';
     b.innerHTML = optHTML(o, n);
     b.addEventListener('click', () => answer(n, b, opts));
+    // the speaker must never count as choosing this option
+    const hear = b.querySelector('.opt-hear');
+    if (hear) {
+      hear.addEventListener('click', e => { e.stopPropagation(); speak(o.zh, hear); });
+      hear.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.stopPropagation(); e.preventDefault(); speak(o.zh, hear); }
+      });
+    }
     opts.appendChild(b);
   });
   body.appendChild(opts);

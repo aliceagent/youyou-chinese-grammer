@@ -1,3 +1,5 @@
+import { tokenize } from './../data/dict.js';
+
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
@@ -14,9 +16,19 @@ export function esc(s = '') {
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-/** Wrap every 又 in the film's coral badge. Input is escaped first. */
+/**
+ * Render Chinese as hoverable word tokens, keeping the film's coral 又 badge.
+ * Every token carries the word it belongs to, so hovering one character of
+ * 西瓜 reports "watermelon" rather than "west".
+ */
 export function markYou(zh) {
-  return esc(zh).replace(/又/g, '<span class="you">又</span>');
+  return tokenize(String(zh)).map(t => {
+    if (t.word === null) return esc(t.text);
+    // deliberately not focusable: one tab stop per character would wreck
+    // keyboard navigation. The containing block stays focusable instead.
+    const cls = 'tok' + (t.word === '又' ? ' you' : '');
+    return `<span class="${cls}" data-w="${esc(t.word)}">${esc(t.text)}</span>`;
+  }).join('');
 }
 
 /** The three-tier sentence block used everywhere on the page. */

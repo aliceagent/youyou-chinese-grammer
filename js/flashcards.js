@@ -1,4 +1,4 @@
-import { $, $$, el, esc, shuffle, store, say } from './util.js';
+import { $, $$, el, esc, shuffle, store, say, markYou } from './util.js';
 import { vocab, sentences } from './../data/lesson.js';
 import * as audio from './audio.js';
 
@@ -53,7 +53,7 @@ function faceHTML(f, card) {
             <div class="fc-en">Press <b>P</b> or tap the speaker, then flip.</div>`;
   }
   return (card.tag ? `<div class="fc-tag">${esc(card.tag)}</div>` : '') +
-    (f.zh ? `<div class="fc-zh">${esc(f.zh)}</div>` : '') +
+    (f.zh ? `<div class="fc-zh say" data-speak="${esc(f.zh)}" title="Hear it">${markYou(f.zh)}</div>` : '') +
     (f.py ? `<div class="fc-py">${esc(f.py)}</div>` : '') +
     (f.en ? `<div class="fc-en">${esc(f.en)}</div>` : '') +
     (f.note ? `<div class="fc-note">${esc(f.note)}</div>` : '');

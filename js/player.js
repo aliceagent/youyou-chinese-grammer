@@ -61,40 +61,72 @@ function wireControls() {
 
   vid.addEventListener('play', () => {
     audio.stop();                       // never two voices at once
-    play.textContent = '❚❚';
-    play.setAttribute('aria-label', 'Pause');
+    [play, $('#fs-play')].forEach(b => { b.textContent = '❚❚'; b.setAttribute('aria-label', 'Pause'); });
     big.hidden = true;
+    wakeBar();
   });
   vid.addEventListener('pause', () => {
-    play.textContent = '▶';
-    play.setAttribute('aria-label', 'Play');
+    [play, $('#fs-play')].forEach(b => { b.textContent = '▶'; b.setAttribute('aria-label', 'Play'); });
     if (vid.currentTime === 0 || vid.ended) big.hidden = false;
+    wakeBar();
   });
 
   vid.addEventListener('timeupdate', tick);
   vid.addEventListener('loadedmetadata', tick);
 
+  // both control bars drive the same state
+  $('#fs-play').addEventListener('click', toggle);
+
   $$('.speeds button').forEach(b => {
     b.addEventListener('click', () => {
-      $$('.speeds button').forEach(x => x.classList.remove('on'));
-      b.classList.add('on');
-      vid.playbackRate = parseFloat(b.dataset.rate);
+      const rate = parseFloat(b.dataset.rate);
+      vid.playbackRate = rate;
+      $$('.speeds button').forEach(x => x.classList.toggle('on', parseFloat(x.dataset.rate) === rate));
     });
   });
 
-  $('#subsel').addEventListener('change', e => {
-    mode = e.target.value;
-    store.set('submode', mode);
-    applyMode();
-    tick();
+  [$('#subsel'), $('#fs-subsel')].forEach(sel => {
+    sel.value = mode;
+    sel.addEventListener('change', e => {
+      mode = e.target.value;
+      store.set('submode', mode);
+      $('#subsel').value = mode;
+      $('#fs-subsel').value = mode;
+      applyMode();
+      tick();
+    });
   });
 
-  $('#fs').addEventListener('click', () => {
-    const box = vid.closest('.screen');
+  const screen = $('#screen');
+  const goFs = () => {
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (screen.requestFullscreen) screen.requestFullscreen();
+    else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();  // iOS falls back to native
+  };
+  $('#fs').addEventListener('click', goFs);
+  $('#fs-exit').addEventListener('click', () => {
     if (document.fullscreenElement) document.exitFullscreen();
-    else if (box.requestFullscreen) box.requestFullscreen();
-    else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen(); // iOS
   });
+
+  document.addEventListener('fullscreenchange', () => {
+    const on = document.fullscreenElement === screen;
+    screen.classList.toggle('isfs', on);
+    if (on) wakeBar();
+  });
+
+  // the bar fades out while watching and comes back on any movement
+  ['mousemove', 'touchstart', 'keydown'].forEach(ev =>
+    screen.addEventListener(ev, wakeBar, { passive: true }));
+}
+
+let barT;
+function wakeBar() {
+  const s = $('#screen');
+  s.classList.add('barwake');
+  clearTimeout(barT);
+  barT = setTimeout(() => {
+    if (!$('#vid').paused) s.classList.remove('barwake');
+  }, 2800);
 
   // scrubbing
   const posToTime = e => {

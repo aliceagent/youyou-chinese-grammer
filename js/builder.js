@@ -1,4 +1,5 @@
 import { $, $$, el, esc, toast, markYou } from './util.js';
+import { speak } from './speak.js';
 import { builder } from './../data/lesson.js';
 
 let subj = null, qa = null, qb = null;
@@ -15,6 +16,13 @@ function tile(item, onPick) {
   b.type = 'button';
   b.innerHTML = `${esc(item.zh)}<small>${esc(item.en)}</small>`;
   b.addEventListener('click', () => onPick(item, b));
+  // a speaker that picks the tile would be confusing, so hearing it is a
+  // separate control that stops the click from reaching the tile
+  const s = el('span', 'tile-hear say');
+  s.dataset.speak = item.zh;
+  s.title = 'Hear it';
+  s.addEventListener('click', e => { e.stopPropagation(); speak(item.zh, s); });
+  b.appendChild(s);
   return b;
 }
 
@@ -56,6 +64,9 @@ function render() {
     : `${subj.en} is both ${qa.en} and ${qb.en}.`;
   const en = raw.charAt(0).toUpperCase() + raw.slice(1);
 
+  out.dataset.speak = zh;
+  out.classList.add('say');
+  out.title = 'Hear it';
   out.innerHTML =
     `<span class="sent-zh">${markYou(zh)}</span>` +
     `<span class="sent-py">${esc(py)}</span>` +

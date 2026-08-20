@@ -128,6 +128,10 @@
   <div class="stage">
     <p class="kicker">Step 1 — Understand</p>
     <h2 class="h2">How the pattern works</h2>
+    <p class="lede howto">
+      <b>Anywhere on this page:</b> hover (or tap) any Chinese word to see what it means,
+      and press <span class="spk-demo">🔊</span> to hear it spoken.
+    </p>
 
     <div class="anatomy" id="anatomy"></div>
 
@@ -152,12 +156,33 @@
     <p class="lede">Watch it once at full speed with no help. Then slow it to 0.75× and turn the toggles on.</p>
 
     <div class="theater">
-      <div class="screen">
-        <video id="vid" playsinline preload="metadata" poster="assets/images/poster.jpg" width="1280" height="720"></video>
-        <div class="submask" id="submask" hidden>
-          <div class="sent sent-sub" id="subtext"></div>
+      <div class="screen" id="screen">
+        <!-- vidbox keeps the film's 16:9 box, so the subtitle mask stays glued
+             to the picture instead of the (letterboxed) fullscreen surface -->
+        <div class="vidbox" id="vidbox">
+          <video id="vid" playsinline preload="metadata" poster="assets/images/poster.jpg" width="1280" height="720"></video>
+          <div class="submask" id="submask" hidden>
+            <div class="sent sent-sub" id="subtext"></div>
+          </div>
         </div>
         <button class="bigplay" id="bigplay" aria-label="Play the film"><span>▶</span></button>
+
+        <!-- fullscreen-only bar, pinned to the top so it never covers subtitles -->
+        <div class="fsbar" id="fsbar">
+          <button class="pbtn" id="fs-play" aria-label="Play">▶</button>
+          <span class="fs-time" id="fs-time">0:00 / 1:53</span>
+          <div class="speeds" id="fs-speeds" role="group" aria-label="Playback speed">
+            <button data-rate="0.5">0.5×</button>
+            <button data-rate="0.75">0.75×</button>
+            <button data-rate="1" class="on">1×</button>
+          </div>
+          <select class="subsel" id="fs-subsel" aria-label="Subtitles">
+            <option value="site">Subtitles: this page</option>
+            <option value="film">Subtitles: the film’s own</option>
+            <option value="off">Subtitles: off</option>
+          </select>
+          <button class="pbtn" id="fs-exit" aria-label="Exit fullscreen">✕</button>
+        </div>
       </div>
 
       <div class="controls">

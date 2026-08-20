@@ -24,15 +24,21 @@ function buildGrammar() {
   $('#anatomy').innerHTML =
     `<p class="an-formula">${esc(a.formula)}</p><div class="an-row">` +
     a.parts.map(p =>
-      `<div class="an-tile${p.key ? ' key' : ''}">
-         <div class="an-t">${esc(p.t)}</div>
+      `<div class="an-tile${p.key ? ' key' : ''} say" data-speak="${esc(p.t)}" tabindex="0" role="button" title="Hear it">
+         <div class="an-t">${markYou(p.t)}</div>
          <div class="an-py">${esc(p.py)}</div>
          <div class="an-role">${esc(p.role)}</div>
          <div class="an-en">${esc(p.en)}</div>
+         <div class="an-note">${esc(p.note)}</div>
        </div>`).join('') +
-    `</div><p class="an-gloss">${esc(a.gloss)}</p>`;
+    `</div>
+     <div class="an-full say" data-speak="${esc(a.full.zh)}" tabindex="0" role="button" title="Hear the whole sentence">
+       <span class="abtn" aria-hidden="true">🔊</span>
+       <span class="sent">${sentHTML(a.full)}</span>
+     </div>
+     <p class="an-gloss">${esc(a.gloss)}</p>`;
 
-  const exHTML = (x, kind) => x ? `<div class="ex ex-${kind}">
+  const exHTML = (x, kind) => x ? `<div class="ex ex-${kind} say" data-speak="${esc(x.zh)}" tabindex="0" role="button" title="Hear it">
       <span class="e-zh">${markYou(x.zh)}</span>
       <span class="e-py">${esc(x.py)}</span>
       <span class="e-en">${esc(x.en)}</span></div>` : '';
@@ -45,15 +51,22 @@ function buildGrammar() {
     `<div class="contrast">
        <h4>又……又…… <em>vs ${esc(c.other)} · ${esc(c.py)}</em></h4>
        <p class="c-diff">${esc(c.diff)}</p>
-       <div class="c-ex"><span class="cz">${markYou(c.a.zh)}</span><span class="ce">${esc(c.a.en)}</span></div>
-       <div class="c-ex"><span class="cz">${markYou(c.b.zh)}</span><span class="ce">${esc(c.b.en)}</span></div>
+       <div class="c-ex say" data-speak="${esc(c.a.zh)}" tabindex="0" role="button" title="Hear it"><span class="cz">${markYou(c.a.zh)}</span><span class="ce">${esc(c.a.en)}</span></div>
+       <div class="c-ex say" data-speak="${esc(c.b.zh)}" tabindex="0" role="button" title="Hear it"><span class="cz">${markYou(c.b.zh)}</span><span class="ce">${esc(c.b.en)}</span></div>
      </div>`).join('');
 
   $('#mistakes').innerHTML = grammar.mistakes.map(m =>
     `<div class="mistake">
-       <span class="m-bad">${esc(m.bad)}</span>
+       <div class="m-side m-bad say" data-speak="${esc(m.bad)}" tabindex="0" role="button" title="Hear the mistake">
+         <span class="m-zh">${markYou(m.bad)}</span>
+         <span class="m-py sent-py">${esc(m.badPy)}</span>
+       </div>
        <span class="m-arrow">→</span>
-       <span class="m-good">${markYou(m.good)}</span>
+       <div class="m-side m-good say" data-speak="${esc(m.good)}" tabindex="0" role="button" title="Hear the correction">
+         <span class="m-zh">${markYou(m.good)}</span>
+         <span class="m-py sent-py">${esc(m.goodPy)}</span>
+       </div>
+       <span class="m-en sent-en">${esc(m.en)}</span>
        <span class="m-why">${esc(m.why)}</span>
      </div>`).join('');
 
@@ -66,9 +79,11 @@ function buildGrammar() {
 
 /* ============ vocabulary ============ */
 function chipEl(v) {
-  const c = el('button', 'chip');
+  const c = el('button', 'chip say');
   c.type = 'button';
-  c.innerHTML = `<span class="c-zh">${esc(v.zh)}</span>` +
+  c.dataset.speak = v.zh;
+  c.title = 'Hear it';
+  c.innerHTML = `<span class="c-zh">${markYou(v.zh)}</span>` +
                 `<span class="c-py">${esc(v.py)}</span>` +
                 `<span class="c-en">${esc(v.en)}</span>`;
   c.addEventListener('click', () => {
@@ -126,7 +141,11 @@ function buildGallery() {
   });
   $('#antonyms').innerHTML = pairs.map(([a, b]) =>
     `<div class="ant">
-       <div class="ant-pair"><span class="ant-w">${esc(a.zh)}</span><span class="ant-x">↔</span><span class="ant-w">${esc(b.zh)}</span></div>
+       <div class="ant-pair">
+         <span class="ant-w say" data-speak="${esc(a.zh)}" tabindex="0" role="button" title="Hear it">${markYou(a.zh)}</span>
+         <span class="ant-x">↔</span>
+         <span class="ant-w say" data-speak="${esc(b.zh)}" tabindex="0" role="button" title="Hear it">${markYou(b.zh)}</span>
+       </div>
        <div class="ant-py">${esc(a.py)} · ${esc(b.py)}</div>
        <div class="ant-py">${esc(a.en)} · ${esc(b.en)}</div>
      </div>`).join('');
@@ -180,7 +199,9 @@ function buildDialogue() {
     .filter(s => /^a(0[3-9]|1[0-8])$/.test(s.id))
     .map(s => {
       const m = s.zh.match(/又(.{1,4}?)又(.{1,5}?)[。？]/);
-      return m ? `<span>又${esc(m[1])}又${esc(m[2])}</span>` : '';
+      if (!m) return '';
+      const t = `又${m[1]}又${m[2]}`;
+      return `<span class="say" data-speak="${esc(t)}" tabindex="0" role="button" title="Hear it">${markYou(t)}</span>`;
     }).filter(Boolean).join('');
 }
 

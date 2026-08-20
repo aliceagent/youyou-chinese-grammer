@@ -131,13 +131,15 @@ export const vocab = [
 
 export const grammar = {
   anatomy: {
+    // en = what the Chinese actually means; note = the job it does in the pattern
     parts: [
-      { t: '这块西瓜', role: 'Subject', py: 'zhè kuài xī guā', en: 'the thing you are describing' },
-      { t: '又', role: '又', py: 'yòu', en: 'signals the first quality', key: true },
-      { t: '大', role: 'Quality A', py: 'dà', en: 'big' },
-      { t: '又', role: '又', py: 'yòu', en: 'signals the second quality', key: true },
-      { t: '甜', role: 'Quality B', py: 'tián', en: 'sweet' }
+      { t: '这块西瓜', role: 'Subject', py: 'zhè kuài xī guā', en: 'this piece of watermelon', note: 'the thing being described' },
+      { t: '又', role: 'Pattern word', py: 'yòu', en: 'both…', note: 'opens the first quality', key: true },
+      { t: '大', role: 'Quality A', py: 'dà', en: 'big', note: 'a plain adjective — no 很' },
+      { t: '又', role: 'Pattern word', py: 'yòu', en: '…and', note: 'opens the second quality', key: true },
+      { t: '甜', role: 'Quality B', py: 'tián', en: 'sweet', note: 'a plain adjective — no 很' }
     ],
+    full: { zh: '这块西瓜又大又甜。', py: 'zhè kuài xī guā yòu dà yòu tián.', en: 'This piece of watermelon is both big and sweet.' },
     formula: 'Subject + 又 + A + 又 + B',
     gloss: 'One subject. Two qualities. Both true at the same time.'
   },
@@ -193,11 +195,26 @@ export const grammar = {
     }
   ],
   mistakes: [
-    { bad: '这个西瓜又很大又很甜。', good: '这个西瓜又大又甜。', why: 'Drop 很 — 又 already carries the emphasis.' },
-    { bad: '这个西瓜又大和甜。', good: '这个西瓜又大又甜。', why: '和 cannot join adjectives. Repeat 又.' },
-    { bad: '她又会唱歌又跳舞。', good: '她又会唱歌又会跳舞。', why: 'Repeat 会 in both halves.' },
-    { bad: '这块西瓜又大又柠檬酸。', good: '这块西瓜又大又甜。', why: 'Both qualities must describe the same subject.' },
-    { bad: '这个公园又大安静。', good: '这个公园又大又安静。', why: 'The second 又 is not optional.' }
+    { bad: '这个西瓜又很大又很甜。', badPy: 'zhè ge xī guā yòu hěn dà yòu hěn tián.',
+      good: '这个西瓜又大又甜。', goodPy: 'zhè ge xī guā yòu dà yòu tián.',
+      en: 'This watermelon is both big and sweet.',
+      why: 'Drop 很 — 又 already carries the emphasis.' },
+    { bad: '这个西瓜又大和甜。', badPy: 'zhè ge xī guā yòu dà hé tián.',
+      good: '这个西瓜又大又甜。', goodPy: 'zhè ge xī guā yòu dà yòu tián.',
+      en: 'This watermelon is both big and sweet.',
+      why: '和 cannot join adjectives. Repeat 又.' },
+    { bad: '她又会唱歌又跳舞。', badPy: 'tā yòu huì chàng gē yòu tiào wǔ.',
+      good: '她又会唱歌又会跳舞。', goodPy: 'tā yòu huì chàng gē yòu huì tiào wǔ.',
+      en: 'She can both sing and dance.',
+      why: 'Repeat 会 in both halves.' },
+    { bad: '西瓜又大柠檬又酸。', badPy: 'xī guā yòu dà níng méng yòu suān.',
+      good: '这块西瓜又大又甜。', goodPy: 'zhè kuài xī guā yòu dà yòu tián.',
+      en: 'This piece of watermelon is both big and sweet.',
+      why: 'Both qualities must describe the same subject — the original mixes a watermelon and a lemon.' },
+    { bad: '这个公园又大安静。', badPy: 'zhè ge gōng yuán yòu dà ān jìng.',
+      good: '这个公园又大又安静。', goodPy: 'zhè ge gōng yuán yòu dà yòu ān jìng.',
+      en: 'This park is both big and quiet.',
+      why: 'The second 又 is not optional.' }
   ],
   tips: [
     { who: 'linlin', text: '又……又…… sounds warm and appreciative. Chinese speakers use it when they like something: 又便宜又好吃！ ("cheap AND tasty!")' },
