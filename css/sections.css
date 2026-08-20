@@ -433,9 +433,10 @@ html:not(.show-en) .btile small{display:none}
 .tile-hear{display:inline-flex;align-items:center;margin-left:.3em}
 
 /* ============ footer: learn-more link ============ */
+.keep{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin:1.4rem 0 .4rem}
 .more{
   display:flex;align-items:center;gap:.9rem;text-align:left;
-  max-width:430px;margin:1.4rem auto .2rem;
+  flex:0 1 430px;max-width:100%;margin:0;
   background:var(--card);border-radius:var(--r);
   padding:.85rem 1rem;box-shadow:var(--sh-m);
   text-decoration:none;color:inherit;
@@ -443,6 +444,7 @@ html:not(.show-en) .btile small{display:none}
   transition:transform .12s,border-color .15s,box-shadow .15s;
 }
 .more:hover{transform:translateY(-2px);border-color:var(--coral);box-shadow:var(--sh-l)}
+.more-pre:hover{border-color:#F07BA0}
 .more:active{transform:scale(.99)}
 .more-yt{
   flex:0 0 auto;width:2.6em;height:1.85em;border-radius:8px;
@@ -454,3 +456,11 @@ html:not(.show-en) .btile small{display:none}
 .more-txt span{font-size:.82rem;color:var(--ink-3);line-height:1.4}
 .more-go{margin-left:auto;color:var(--board-d);font-weight:900;flex:0 0 auto}
 .more:hover .more-go{color:var(--coral)}
+
+/* Preply brand tile */
+.more-pre-mark{
+  flex:0 0 auto;width:2.9em;height:2.9em;border-radius:11px;
+  background:#F07BA0;display:grid;place-items:center;
+}
+.more-pre-mark svg{display:block}
+.more-pre:hover .more-go{color:#E0568A}
