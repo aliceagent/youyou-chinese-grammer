@@ -1,6 +1,6 @@
-import { sentences } from './../data/lesson.js';
-import * as audio from './audio.js';
-import { toast, say } from './util.js';
+import { sentences } from './../data/lesson.js?v2';
+import * as audio from './audio.js?v2';
+import { toast, say } from './util.js?v2';
 
 /**
  * Click-to-hear on every piece of Chinese on the page.

@@ -1,6 +1,6 @@
-import { $, $$, el, esc, shuffle, store, say, markYou } from './util.js';
-import { vocab, sentences } from './../data/lesson.js';
-import * as audio from './audio.js';
+import { $, $$, el, esc, shuffle, store, say, markYou } from './util.js?v2';
+import { vocab, sentences } from './../data/lesson.js?v2';
+import * as audio from './audio.js?v2';
 
 const sById = Object.fromEntries(sentences.map(s => [s.id, s]));
 

@@ -1,6 +1,6 @@
-import { $, $$, el, fmt, sentHTML, esc, store } from './util.js';
-import { sentences, chapters, meta } from '../data/lesson.js';
-import * as audio from './audio.js';
+import { $, $$, el, fmt, sentHTML, esc, store } from './util.js?v2';
+import { sentences, chapters, meta } from '../data/lesson.js?v2';
+import * as audio from './audio.js?v2';
 
 let vid, mask, subtext, mode = 'site', cur = -1, curChap = -1, seeking = false;
 
@@ -117,16 +117,6 @@ function wireControls() {
   // the bar fades out while watching and comes back on any movement
   ['mousemove', 'touchstart', 'keydown'].forEach(ev =>
     screen.addEventListener(ev, wakeBar, { passive: true }));
-}
-
-let barT;
-function wakeBar() {
-  const s = $('#screen');
-  s.classList.add('barwake');
-  clearTimeout(barT);
-  barT = setTimeout(() => {
-    if (!$('#vid').paused) s.classList.remove('barwake');
-  }, 2800);
 
   // scrubbing
   const posToTime = e => {
@@ -148,6 +138,16 @@ function wakeBar() {
     if (e.key === 'ArrowRight') { seek(vid.currentTime + 5); e.preventDefault(); }
     if (e.key === 'ArrowLeft') { seek(vid.currentTime - 5); e.preventDefault(); }
   });
+}
+
+let barT;
+function wakeBar() {
+  const s = $('#screen');
+  s.classList.add('barwake');
+  clearTimeout(barT);
+  barT = setTimeout(() => {
+    if (!$('#vid').paused) s.classList.remove('barwake');
+  }, 2800);
 }
 
 function applyMode() {

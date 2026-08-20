@@ -1,6 +1,6 @@
-import { $, $$, el, esc, toast, markYou } from './util.js';
-import { speak } from './speak.js';
-import { builder } from './../data/lesson.js';
+import { $, $$, el, esc, toast, markYou } from './util.js?v2';
+import { speak } from './speak.js?v2';
+import { builder } from './../data/lesson.js?v2';
 
 let subj = null, qa = null, qb = null;
 

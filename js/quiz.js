@@ -1,7 +1,7 @@
-import { $, $$, el, esc, shuffle, store, markYou, say } from './util.js';
-import { quiz } from './../data/lesson.js';
-import * as audio from './audio.js';
-import { listenBtn } from './sections.js';
+import { $, $$, el, esc, shuffle, store, markYou, say, toast } from './util.js?v2';
+import { quiz } from './../data/lesson.js?v2';
+import * as audio from './audio.js?v2';
+import { listenBtn } from './sections.js?v2';
 
 let order = [], idx = 0, score = 0, results = [], answered = false;
 
@@ -160,7 +160,7 @@ async function shareScore(s, t) {
   try {
     if (navigator.share) { await navigator.share({ title: '又……又……', text, url }); return; }
     await navigator.clipboard.writeText(`${text} ${url}`);
-    (await import('./util.js')).toast('Score copied to clipboard ✓');
+    toast('Score copied to clipboard ✓');
   } catch { /* user dismissed the sheet */ }
 }
 

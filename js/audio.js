@@ -1,4 +1,4 @@
-import { store } from './util.js';
+import { store } from './util.js?v2';
 
 /**
  * One voice at a time. Playing a sentence stops any other sentence and
