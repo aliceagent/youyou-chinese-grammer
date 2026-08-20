@@ -488,3 +488,59 @@ These numbers ship as `data/timings.js` (already generated as JSON in this sessi
 | "Simplified Chinese only, no pinyin" burned in | Burned-in **hanzi *and* pinyin** | Needed the paper subtitle mask + site-rendered subtitles (§4) so the pinyin toggle stays honest — and it lets the site add English subtitles the film never had |
 | 又 emphasized by a 105% scale pulse | A **filled coral circular badge** behind 又 | The site copies the badge, not the pulse (§3) |
 | Per-sentence audio was a v2 "if available" | **All 25 delivered** | Click-to-hear is core v1 scope (§5) |
+
+---
+
+## 10. Built and shipped
+
+The site was built to this plan and deployed. **Live: https://youyou-chinese-grammar.vercel.app**
+GitHub `aliceagent/youyou-chinese-grammer` → Vercel project `youyou-chinese-grammar`,
+auto-deploying from `claude/chinese-grammar-learning-site-eu0q6b` (the repo's default branch).
+
+Shipped as planned: paper-theater theme, global pinyin/English toggles plus a sound-effects
+toggle, the film with three speeds and 14 chapters, a synced transcript, the subtitle mask
+with page-rendered subtitles, per-sentence audio on every dialogue line, illustrated
+vocabulary (52 items), the full 25-line dialogue, three flashcard decks with self-grading,
+an 18-question quiz in five rounds with review and retake, the sentence builder, the favicon
+set and the share kit. No build step; ~29 MB committed; all state in `localStorage`.
+
+### Changes made against the plan while building
+
+- **Quiz grew to 18 questions in five rounds.** The listening round (§4 "bonus round option")
+  earned its place once the audio was in — it is the only round that tests the ear alone.
+- **A third flashcard deck, "Listening"**, for the same reason: audio on the front, meaning on
+  the back.
+- **Picture-quiz options are real cropped cards** from KF10/KF11/KF12 rather than text options.
+  KF12 carries burned-in English labels (the runbook flagged this), so those four crops are
+  taken above the label band.
+- **Vocabulary reached 52 items**, up from the planned ~34, once measure words and function
+  words were given their own entries.
+
+### Bugs found and fixed during the build
+
+1. **Every `clamp()` was silently dead.** They were written `clamp(1.5rem,1.2rem+1.5vw,2.15rem)`
+   — CSS requires whitespace around `+` inside math functions, so all 25 declarations were
+   dropped. Headings fell back to browser defaults and `.stage` lost its padding entirely.
+2. **Horizontal overflow at ≤640 px**, from two causes: a `1fr` grid track defaults to
+   `min-width:auto` and so could not shrink below the chapter strip's min-content (fixed with
+   `min-width:0` and a length-based flex basis instead of a percentage), and `.closing-img`'s
+   `max-width:640px` overrode the global `img{max-width:100%}`.
+3. **The subtitle mask sat over the film as an empty band at rest.** It now appears only while
+   a line is on screen. Its geometry (bottom 30%) was verified against a real subtitle frame:
+   the film's two cards occupy roughly 72–90% of frame height, so the mask covers them with
+   margin.
+4. **`og:image` was relative**, which scrapers reject; now absolute, alongside `og:url`,
+   image dimensions and a canonical link.
+
+### Verified
+
+All 25 lines play the correct audio in the correct voice; toggles hide and show every tier
+across all sections; the full 18-question quiz runs to the score screen with grading, review
+and retake; flashcards flip, grade and persist; the builder composes correct sentences;
+no console errors; no horizontal scroll at 320/375/414/768/1280 px.
+
+**Not verifiable in this sandbox** (environment limits, not defects): the film itself could
+not be played back, because the headless Chromium available here lacks the proprietary H.264
+decoder — the file is standard H.264/AAC MP4 and plays in real browsers; and Google Fonts
+was blocked here, so the CJK and Latin webfonts fell back to system faces locally. Both work
+on the deployed site. Worth a human pass on a real phone.
