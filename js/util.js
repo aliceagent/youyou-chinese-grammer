@@ -1,4 +1,4 @@
-import { tokenize } from './../data/dict.js?v2';
+import { tokenize } from './../data/dict.js?v3';
 
 export const $ = (s, r = document) => r.querySelector(s);
 export const $$ = (s, r = document) => [...r.querySelectorAll(s)];

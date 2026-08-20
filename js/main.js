@@ -1,12 +1,12 @@
-import { $, $$, store, toast } from './util.js?v2';
-import { initPlayer } from './player.js?v2';
-import { initSections } from './sections.js?v2';
-import { initCards } from './flashcards.js?v2';
-import { initQuiz } from './quiz.js?v2';
-import { initBuilder } from './builder.js?v2';
-import { initSpeak } from './speak.js?v2';
-import { initHoverCard } from './hovercard.js?v2';
-import * as audio from './audio.js?v2';
+import { $, $$, store, toast } from './util.js?v3';
+import { initPlayer } from './player.js?v3';
+import { initSections } from './sections.js?v3';
+import { initCards } from './flashcards.js?v3';
+import { initQuiz } from './quiz.js?v3';
+import { initBuilder } from './builder.js?v3';
+import { initSpeak } from './speak.js?v3';
+import { initHoverCard } from './hovercard.js?v3';
+import * as audio from './audio.js?v3';
 
 /* ---------- global toggles ---------- */
 function initToggles() {

@@ -1,7 +1,7 @@
-import { $, $$, el, esc, sentHTML, markYou } from './util.js?v2';
-import { grammar, vocab, gallery, sentences, chapters } from '../data/lesson.js?v2';
-import * as audio from './audio.js?v2';
-import { seek } from './player.js?v2';
+import { $, $$, el, esc, sentHTML, markYou } from './util.js?v3';
+import { grammar, vocab, gallery, sentences, chapters } from '../data/lesson.js?v3';
+import * as audio from './audio.js?v3';
+import { seek } from './player.js?v3';
 
 const byId = Object.fromEntries(vocab.map(v => [v.id, v]));
 const sById = Object.fromEntries(sentences.map(s => [s.id, s]));
