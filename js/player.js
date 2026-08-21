@@ -1,6 +1,6 @@
-import { $, $$, el, fmt, sentHTML, esc, store } from './util.js?v3';
-import { sentences, chapters, meta } from '../data/lesson.js?v3';
-import * as audio from './audio.js?v3';
+import { $, $$, el, fmt, sentHTML, esc, store } from './util.js?v4';
+import { sentences, chapters, meta } from '../data/lesson.js?v4';
+import * as audio from './audio.js?v4';
 
 let vid, mask, subtext, mode = 'site', cur = -1, curChap = -1, seeking = false;
 

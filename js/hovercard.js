@@ -1,6 +1,6 @@
-import { $, el, esc } from './util.js?v3';
-import { lookup } from './../data/dict.js?v3';
-import { speak } from './speak.js?v3';
+import { $, el, esc } from './util.js?v4';
+import { lookup } from './../data/dict.js?v4';
+import { speak } from './speak.js?v4';
 
 /**
  * Hover (or tap) any Chinese token to see the word it belongs to, its pinyin,

@@ -1,6 +1,6 @@
-import { $, $$, el, esc, shuffle, store, say, markYou } from './util.js?v3';
-import { vocab, sentences } from './../data/lesson.js?v3';
-import * as audio from './audio.js?v3';
+import { $, $$, el, esc, shuffle, store, say, markYou } from './util.js?v4';
+import { vocab, sentences } from './../data/lesson.js?v4';
+import * as audio from './audio.js?v4';
 
 const sById = Object.fromEntries(sentences.map(s => [s.id, s]));
 
@@ -46,17 +46,28 @@ let deck = [], i = 0, kind = 'vocab', flipped = false, done = new Set();
 function save() { store.set('deck.' + kind, [...done]); }
 function load() { done = new Set(store.get('deck.' + kind, [])); }
 
+/**
+ * The head row owns the tag and the speaker; the body owns the text. Keeping
+ * them in separate grid rows means a long sentence can never wrap underneath
+ * the speaker, whatever the card or viewport size.
+ */
 function faceHTML(f, card) {
+  const head = `<div class="fc-head">` +
+    (card.tag ? `<span class="fc-tag">${esc(card.tag)}</span>` : `<span></span>`) +
+    (f.zh ? `<span class="fc-hear say" data-speak="${esc(f.zh)}" title="Hear it"></span>` : '') +
+    `</div>`;
+
   if (f.listen) {
-    return `<div class="fc-tag">${esc(card.tag)}</div>
-            <div class="fc-zh" style="font-size:2.6rem">🔊</div>
-            <div class="fc-en">Press <b>P</b> or tap the speaker, then flip.</div>`;
+    return `<div class="fc-head"><span class="fc-tag">${esc(card.tag)}</span></div>` +
+           `<div class="fc-body"><div class="fc-zh" style="font-size:2.6rem">🔊</div>` +
+           `<div class="fc-en">Press <b>P</b> or tap the speaker, then flip.</div></div>`;
   }
-  return (card.tag ? `<div class="fc-tag">${esc(card.tag)}</div>` : '') +
-    (f.zh ? `<div class="fc-zh say" data-speak="${esc(f.zh)}" title="Hear it">${markYou(f.zh)}</div>` : '') +
+  return head + `<div class="fc-body">` +
+    (f.zh ? `<div class="fc-zh">${markYou(f.zh)}</div>` : '') +
     (f.py ? `<div class="fc-py">${esc(f.py)}</div>` : '') +
     (f.en ? `<div class="fc-en">${esc(f.en)}</div>` : '') +
-    (f.note ? `<div class="fc-note">${esc(f.note)}</div>` : '');
+    (f.note ? `<div class="fc-note">${esc(f.note)}</div>` : '') +
+    `</div>`;
 }
 
 function render() {

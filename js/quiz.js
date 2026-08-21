@@ -1,7 +1,7 @@
-import { $, $$, el, esc, shuffle, store, markYou, say, toast } from './util.js?v3';
-import { quiz } from './../data/lesson.js?v3';
-import * as audio from './audio.js?v3';
-import { listenBtn } from './sections.js?v3';
+import { $, $$, el, esc, shuffle, store, markYou, say, toast } from './util.js?v4';
+import { quiz } from './../data/lesson.js?v4';
+import * as audio from './audio.js?v4';
+import { listenBtn } from './sections.js?v4';
 
 let order = [], idx = 0, score = 0, results = [], answered = false;
 
